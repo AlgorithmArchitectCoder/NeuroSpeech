@@ -1,0 +1,47 @@
+{
+  "sub-01_ses-01_eeg-epo.fif": {
+    "size": 236165355,
+    "sha256": "e50ad5855b79995e18af313afa75ada2dc947768b1e0c85fef71aa4e02b65946",
+    "url": "https://s3.amazonaws.com/openneuro.org/ds003626/derivatives/sub-01/ses-01/sub-01_ses-01_eeg-epo.fif?versionId=4sRymkhuzMtK7DmkzQIfD6IN3F.nJ1d9"
+  },
+  "sub-01_ses-01_events.dat": {
+    "size": 6813,
+    "sha256": "bc8b6e02b45347903a2da87b327539eefe528e663f4dc22d73417fe0ce61da00",
+    "url": "https://s3.amazonaws.com/openneuro.org/ds003626/derivatives/sub-01/ses-01/sub-01_ses-01_events.dat?versionId=VIDHpZYKbgvHdB8abofqIVUAfINg9a6V"
+  },
+  "sub-01_ses-01_exg-epo.fif": {
+    "size": 14775955,
+    "sha256": "b9409c2d63fa6836afbde650c2d462e7fed52126852030108d2522584431e85b",
+    "url": "https://s3.amazonaws.com/openneuro.org/ds003626/derivatives/sub-01/ses-01/sub-01_ses-01_exg-epo.fif?versionId=EquCShXngDzaidHTUsuodOAfQNObkaKX"
+  },
+  "sub-01_ses-02_eeg-epo.fif": {
+    "size": 236164497,
+    "sha256": "08f54d2658d6278edbcf841c9374cf22b27ceb7614a295e42e84ecd5d414b11a",
+    "url": "https://s3.amazonaws.com/openneuro.org/ds003626/derivatives/sub-01/ses-02/sub-01_ses-02_eeg-epo.fif?versionId=llitcsRHYgsCwqyeju2sJp69Exp3FOOD"
+  },
+  "sub-01_ses-02_events.dat": {
+    "size": 6804,
+    "sha256": "b99db3affbeca9ee8e4c8b08e77abc059f218aadbf88d9b36414693a0e682ec9",
+    "url": "https://s3.amazonaws.com/openneuro.org/ds003626/derivatives/sub-01/ses-02/sub-01_ses-02_events.dat?versionId=NFDfa_dtYjIp11g2nY6Mc06akpSeAL_x"
+  },
+  "sub-01_ses-02_exg-epo.fif": {
+    "size": 14775097,
+    "sha256": "aa76a088964d9d515586ce334e2b6fbedc6370c901905b94fd94d5a16fb5f733",
+    "url": "https://s3.amazonaws.com/openneuro.org/ds003626/derivatives/sub-01/ses-02/sub-01_ses-02_exg-epo.fif?versionId=mLv7KxT6AE6BjwKfPl22a6j225By8a.h"
+  },
+  "sub-01_ses-03_eeg-epo.fif": {
+    "size": 118089889,
+    "sha256": "df195d0703b6b29d377929435bd0f62821a874604c251569fff8aad1cb06e55b",
+    "url": "https://s3.amazonaws.com/openneuro.org/ds003626/derivatives/sub-01/ses-03/sub-01_ses-03_eeg-epo.fif?versionId=ugX89QIVrROMcsRoQXPynzXr6aVBtXcH"
+  },
+  "sub-01_ses-03_events.dat": {
+    "size": 3511,
+    "sha256": "86ee4b8d474f86786e4169aeba0077a1f90775ebf69177b610567b60404b3c43",
+    "url": "https://s3.amazonaws.com/openneuro.org/ds003626/derivatives/sub-01/ses-03/sub-01_ses-03_events.dat?versionId=ZrpvSjsP.qTw7o_nRDmjPPv63x_l42Dz"
+  },
+  "sub-01_ses-03_exg-epo.fif": {
+    "size": 7388489,
+    "sha256": "307d1725b298d80afbaf020836a66a8bdc2a6f594b252cecb5a0b87b2d0a2e31",
+    "url": "https://s3.amazonaws.com/openneuro.org/ds003626/derivatives/sub-01/ses-03/sub-01_ses-03_exg-epo.fif?versionId=kSgLAx7Dil23P84lN3X7kPBmRP7bUUCV"
+  }
+}

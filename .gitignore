@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+.ipynb_checkpoints/
+data/
+*.dat
+*.fif
+*.bdf
+*.pkl
+*.part
+build/
+runs/
