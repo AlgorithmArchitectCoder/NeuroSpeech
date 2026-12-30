@@ -3,924 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="light">
 <title>NeuroSpeech · Imagined speech pilot</title>
-<style>/* Palette and typography */
-:root {
-  color-scheme: dark;
-  --bg: #0b0c0e;
-  --panel: #121316;
-  --line: #292b2e;
-  --gold: #f3cb87;
-  --mint: #87d7ca;
-  --low: #a2a6af;
-  --white: #f1f0eb;
-  --mono: "SFMono-Regular",Consolas,"Liberation Mono",monospace;
-}
-* {
-  box-sizing: border-box;
-}
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--white);
-  font: 14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
-  -webkit-font-smoothing: antialiased;
-  font-variant-numeric: tabular-nums;
-}
-button,select,input {
-  font: inherit;
-  color: inherit;
-  accent-color: var(--gold);
-  cursor: pointer;
-}
-button {
-  border: 0;
-  background: none;
-  padding: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  font-weight: 500;
-}
-button:hover {
-  color: var(--gold);
-}
-:focus-visible {
-  outline: 2px solid var(--gold);
-  outline-offset: 4px;
-}
-button:disabled {
-  opacity: .4;
-  cursor: default;
-}
-[hidden] {
-  display: none!important;
-}
-svg {
-  width: 18px;
-  height: 18px;
-  stroke: currentColor;
-  stroke-width: 1.75;
-  fill: none;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  flex: none;
-}
-
-/* Page header */
-.wrap {
-  margin: auto;
-  width: min(1240px,91%);
-}
-header {
-  border-bottom: 1px solid var(--line);
-  background: #0f1012;
-}
-.head,.brand,nav,.titleline,.overline,.meta,.filterline,.filter,.step,.cardhead,.switch,.controls,.legend,.legend span,.scoretitle,.analysisbar,footer,.numbers,.guess,.score,.vocabulary,.vocabulary div {
-  display: flex;
-  align-items: center;
-}
-.head,.titleline,.filterline,.cardhead,.scoretitle,.analysisbar,footer {
-  justify-content: space-between;
-}
-.head {
-  height: 72px;
-}
-.brand {
-  font-size: 20px;
-  font-weight: 620;
-  letter-spacing: -.8px;
-  gap: 10px;
-}
-.logo {
-  color: var(--gold);
-  width: 37px;
-  height: 34px;
-  stroke-width: 3.1;
-}
-nav {
-  height: 100%;
-  gap: 32px;
-  margin-right: 45px;
-}
-nav button {
-  height: 100%;
-  border-bottom: 2px solid transparent;
-  padding-top: 2px;
-  color: var(--low);
-  font-size: 14px;
-}
-nav button[aria-current=page] {
-  color: var(--gold);
-  border-color: var(--gold);
-}
-.outline,.square,select {
-  border: 1px solid #33353a;
-  border-radius: 8px;
-  background: #151619;
-  font-size: 13px;
-  padding: 8px 13px;
-}
-.outline:hover,.square:hover,select:hover {
-  border-color: #8d764f;
-}
-.outline svg {
-  width: 16px;
-}
-.titleline {
-  padding: 34px 0 25px;
-  align-items: flex-end;
-}
-.overline,.mono,small {
-  font: 11px/1.4 var(--mono);
-  color: var(--low);
-  letter-spacing: .06em;
-}
-.overline,small {
-  text-transform: uppercase;
-}
-.overline {
-  gap: 12px;
-  letter-spacing: .11em;
-}
-.overline span {
-  width: 22px;
-  background: #55565b;
-  height: 1px;
-}
-.overline b {
-  color: var(--gold);
-  font-weight: 500;
-}
-.titleline .overline {
-  font: 13px -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
-  letter-spacing: .01em;
-  text-transform: none;
-}
-h1,h2,h3,p {
-  margin: 0;
-}
-h1 {
-  font-weight: 500;
-  font-size: clamp(32px,3vw,43px);
-  line-height: 1.12;
-  letter-spacing: -.045em;
-  margin-top: 10px;
-}
-.meta {
-  color: #babcc3;
-  font-size: 13px;
-  gap: 12px;
-  padding-bottom: 5px;
-}
-.meta i {
-  width: 3px;
-  height: 3px;
-  background: #797b82;
-  border-radius: 50%;
-}
-
-/* Study findings */
-.summary {
-  display: grid;
-  grid-template-columns: 1.1fr .8fr 1.15fr .9fr 1.5fr;
-  padding: 19px 0;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  align-items: center;
-}
-.summary>div {
-  padding: 0 25px;
-  border-left: 1px solid var(--line);
-}
-.summary>div:first-child {
-  border: 0;
-  padding: 0;
-}
-.summary strong,.numbers strong {
-  display: block;
-  font-size: 31px;
-  font-weight: 500;
-  letter-spacing: -.04em;
-  line-height: 1.2;
-  margin-top: 4px;
-}
-.summary strong span,.numbers strong span {
-  font-size: .7em;
-  color: var(--low);
-  margin-left: 2px;
-}
-.summary #acc,.summary #acc span,.numbers div:first-child strong {
-  color: var(--gold);
-}
-.detail {
-  color: var(--gold);
-  font-size: 13px;
-  padding: 12px 14px;
-  gap: 14px;
-  justify-self: end;
-  text-align: left;
-  border: 1px solid #473b2b;
-  border-radius: 9px;
-  background: #201c15;
-}
-.detail:hover {
-  background: #302718;
-}
-.filterline {
-  margin: 24px 0 14px;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-.filter {
-  gap: 8px;
-}
-.filter select,.controls select {
-  height: 35px;
-  padding: 0 10px;
-}
-.filter button {
-  font-size: 12px;
-  color: var(--gold);
-}
-.step {
-  gap: 13px;
-}
-.square {
-  padding: 7px;
-}
-.left {
-  transform: rotate(180deg);
-}
-#counter {
-  min-width: 120px;
-  text-align: center;
-  font-size: 13px;
-}
-#counter span {
-  color: var(--low);
-}
-
-/* Signal viewer */
-.grid {
-  display: grid;
-  grid-template-columns: minmax(0,2.1fr) minmax(315px,1fr);
-  gap: 18px;
-}
-article {
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  overflow: hidden;
-}
-.cardhead {
-  padding: 18px 22px;
-  min-height: 67px;
-  gap: 12px;
-}
-h2 {
-  font-size: 17px;
-  font-weight: 550;
-  letter-spacing: -.025em;
-}
-.switch {
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  padding: 3px;
-  background: #0c0d0f;
-  gap: 2px;
-}
-.switch button {
-  padding: 5px 12px;
-  border-radius: 5px;
-  color: var(--low);
-  font-size: 12px;
-  line-height: 1.4;
-}
-.switch button[aria-pressed=true] {
-  background: #2b2c30;
-  color: var(--white);
-  box-shadow: 0 1px 3px #0005;
-}
-.plot {
-  height: clamp(280px,33vh,410px);
-  background: #0e1013;
-  border-block: 1px solid #24262c;
-  position: relative;
-}
-.plot canvas {
-  width: 100%;
-  height: 100%;
-  display: block;
-  cursor: crosshair;
-}
-.controls {
-  padding: 14px 21px 5px;
-  gap: 14px;
-}
-#play {
-  border-radius: 50%;
-  background: var(--gold);
-  color: #161411;
-  width: 34px;
-  height: 34px;
-  font-size: 13px;
-  flex: none;
-}
-#play:hover {
-  background: #ffdc9f;
-}
-.controls output {
-  font: 12px var(--mono);
-  min-width: 45px;
-}
-.controls input {
-  min-width: 20px;
-  flex: 1;
-  height: 4px;
-}
-.controls label {
-  white-space: nowrap;
-  font-size: 12px;
-  color: var(--low);
-}
-.controls select {
-  height: 29px;
-  color: #ddd;
-  padding: 0 5px;
-  font-size: 12px;
-  margin-left: 4px;
-}
-.legend {
-  padding: 10px 22px 16px;
-  gap: 18px;
-  color: var(--low);
-  font-size: 12px;
-}
-.legend i {
-  width: 9px;
-  height: 9px;
-  margin-right: 6px;
-  border-radius: 2px;
-}
-.cue {
-  background: #7c88b3;
-}
-.model {
-  background: var(--gold);
-}
-#scale {
-  margin-left: auto;
-  font: 11px var(--mono);
-}
-
-/* Current prediction */
-.prediction {
-  display: flex;
-  flex-direction: column;
-}
-.prediction .cardhead {
-  border-bottom: 1px solid var(--line);
-}
-.tag {
-  font-size: 12px;
-  padding: 4px 10px;
-  border-radius: 15px;
-  color: #f2aa96;
-  background: #38221e;
-}
-.tag.good {
-  background: #18322d;
-  color: var(--mint);
-}
-#prediction {
-  padding: 21px 22px 20px;
-}
-.guess {
-  gap: 14px;
-}
-.guess svg {
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  padding: 9px;
-  background: #292319;
-  color: var(--gold);
-  stroke-width: 1.5;
-}
-.guess strong {
-  display: block;
-  font-weight: 470;
-  font-size: clamp(25px,2.5vw,36px);
-  letter-spacing: -.04em;
-  line-height: 1.25;
-}
-.guess p {
-  font-size: 13px;
-  color: var(--low);
-  margin-top: 2px;
-}
-.guess p b {
-  color: var(--white);
-  font-weight: 500;
-}
-.scoretitle {
-  margin: 0 22px 8px;
-  border-top: 1px solid var(--line);
-  padding-top: 17px;
-}
-.scoretitle small {
-  font-size: 10px;
-}
-.scoretitle small+small {
-  color: #969aa2;
-  text-transform: none;
-  letter-spacing: 0;
-}
-#scores {
-  padding: 0 22px;
-}
-.score {
-  gap: 10px;
-  height: 32px;
-  color: #c4c7cd;
-  font-size: 13px;
-}
-.score span {
-  width: 65px;
-}
-.score strong {
-  font: 12px var(--mono);
-  text-align: right;
-  width: 46px;
-}
-.track {
-  position: relative;
-  flex: 1;
-  background: #25282b;
-  height: 6px;
-  border-radius: 4px;
-}
-.track i {
-  position: absolute;
-  height: 100%;
-  background: #818991;
-  border-radius: 3px;
-}
-.track:after {
-  content: "";
-  position: absolute;
-  left: 25%;
-  top: -3px;
-  bottom: -3px;
-  width: 1px;
-  background: #b3b5b8;
-}
-.top {
-  color: var(--gold);
-}
-.top .track i {
-  background: var(--gold);
-}
-.note,.caption,.references p,.protocol p,#studytext {
-  color: var(--low);
-  line-height: 1.6;
-}
-.note,.caption {
-  font-size: 12px;
-}
-.prediction .note {
-  margin: 14px 22px 18px;
-}
-#trialid {
-  padding: 14px 22px;
-  border-top: 1px solid var(--line);
-  margin-top: auto;
-  letter-spacing: .015em;
-}
-.caption {
-  margin-top: 14px;
-}
-footer {
-  padding: 20px 0 28px;
-  margin-top: 30px;
-  border-top: 1px solid var(--line);
-  color: #90949d;
-  font-size: 12px;
-}
-
-/* Session and permutation results */
-.analysisbar {
-  padding: 14px 0;
-  border-block: 1px solid var(--line);
-}
-.analysisbar button {
-  font-size: 13px;
-  padding: 8px 18px;
-}
-#studytext {
-  margin: 18px 0;
-}
-.numbers {
-  padding: 0 22px;
-  gap: 40px;
-}
-.resultsgrid {
-  grid-template-columns: minmax(0,1.4fr) minmax(380px,1fr);
-}
-.resultsgrid .note {
-  padding: 5px 22px 20px;
-  font-size: 13px;
-}
-.resultsgrid article {
-  display: flex;
-  flex-direction: column;
-}
-#hist {
-  padding: 8px 21px 6px;
-  margin: auto 0;
-}
-#hist svg {
-  width: 100%;
-  height: auto;
-  display: block;
-  stroke: none;
-  fill: var(--low);
-  font: 12px var(--mono);
-}
-#matrix {
-  padding: 0 22px 14px;
-  margin: auto 0;
-}
-table {
-  border-collapse: separate;
-  border-spacing: 4px;
-  width: 100%;
-  font-size: 13px;
-  text-align: center;
-}
-th {
-  font-weight: 450;
-  color: #b7b9be;
-  font-size: 12px;
-}
-th:first-child {
-  text-align: left;
-}
-td {
-  height: 42px;
-  border-radius: 4px;
-}
-td button {
-  font: 14px var(--mono);
-  width: 100%;
-  height: 100%;
-  color: inherit;
-}
-td button:hover {
-  outline: 1px solid #fff;
-  color: inherit;
-  border-radius: 4px;
-}
-.sessions {
-  margin-top: 18px;
-  padding-bottom: 16px;
-}
-.fold {
-  display: grid;
-  grid-template-columns: 100px minmax(50px,1fr) 75px 100px;
-  align-items: center;
-  gap: 18px;
-  padding: 8px 22px;
-  font-size: 13px;
-}
-.fold .track i {
-  background: var(--mint);
-}
-.fold strong {
-  font: 13px var(--mono);
-}
-.fold span:last-child {
-  color: var(--low);
-  text-align: right;
-}
-
-/* Methods */
-.protocol {
-  display: grid;
-  grid-template-columns: 1fr 1.4fr;
-}
-.intro,.steps {
-  padding: 32px;
-}
-.intro {
-  border-right: 1px solid var(--line);
-}
-.intro h2 {
-  font-size: 30px;
-  line-height: 1.24;
-  margin: 18px 0;
-  font-weight: 480;
-}
-.vocabulary {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin-top: 28px;
-}
-.vocabulary div {
-  background: #1c1d20;
-  border-radius: 8px;
-  padding: 14px;
-  gap: 10px;
-}
-.vocabulary svg,.steps b,a {
-  color: var(--gold);
-}
-.vocabulary small {
-  display: block;
-  font-size: 10px;
-}
-.steps>div {
-  display: flex;
-  gap: 18px;
-}
-.steps>div+div {
-  margin-top: 23px;
-}
-.steps b {
-  font: 13px var(--mono);
-  padding-top: 4px;
-}
-.steps h3 {
-  margin-bottom: 5px;
-  font-size: 16px;
-  font-weight: 500;
-}
-.references {
-  padding: 26px 0 6px;
-}
-.references p {
-  margin-top: 10px;
-}
-a {
-  text-underline-offset: 4px;
-}
-
-/* Narrow layouts */
-@media(max-width:1040px) {
-  .summary>div {
-    padding: 0 13px;
-  }
-
-/* Study findings */
-  .summary {
-    grid-template-columns: 1fr .8fr 1.15fr 1fr 1fr;
-  }
-  .meta {
-    font-size: 12px;
-  }
-  .detail {
-    font-size: 12px;
-    padding: 7px 10px;
-  }
-  .resultsgrid {
-    grid-template-columns: minmax(0,1fr) 365px;
-  }
-  nav {
-    margin: 0;
-    gap: 18px;
-  }
-
-/* Page header */
-  .wrap {
-    width: 94%;
-  }
-  .numbers {
-    gap: 20px;
-  }
-  .intro,.steps {
-    padding: 23px;
-  }
-  .vocabulary {
-    grid-template-columns: 1fr;
-  }
-}
-@media(max-width:820px) {
-  .head {
-    height: auto;
-    flex-wrap: wrap;
-    padding-top: 16px;
-  }
-  .brand {
-    font-size: 19px;
-  }
-  nav {
-    order: 3;
-    width: 100%;
-    height: 54px;
-    justify-content: center;
-    gap: 7vw;
-  }
-  nav button {
-    font-size: 13px;
-  }
-  .grid,.protocol {
-    grid-template-columns: 1fr;
-  }
-  .intro {
-    border: 0;
-    border-bottom: 1px solid var(--line);
-  }
-  .vocabulary {
-    grid-template-columns: 1fr 1fr;
-  }
-  .titleline {
-    align-items: start;
-    flex-direction: column;
-    padding: 22px 0 17px;
-    gap: 10px;
-  }
-
-/* Study findings */
-  .summary {
-    grid-template-columns: repeat(4,1fr);
-    gap: 12px 0;
-    padding: 14px 0;
-  }
-  .summary strong {
-    font-size: 25px;
-  }
-  .summary small {
-    font-size: 10px;
-  }
-  .detail {
-    grid-column: 1/-1;
-    width: 100%;
-    justify-content: space-between;
-  }
-  .filterline {
-    margin-top: 14px;
-  }
-  .step {
-    margin-left: auto;
-  }
-  .plot {
-    height: 305px;
-  }
-  #kind {
-    display: none;
-  }
-  .resultsgrid .note {
-    font-size: 13px;
-  }
-
-/* Session and permutation results */
-  .analysisbar {
-    justify-content: center;
-  }
-
-/* Page header */
-  .wrap {
-    width: 92%;
-  }
-}
-@media(max-width:560px) {
-  nav {
-    gap: 0;
-    justify-content: space-between;
-  }
-  nav button {
-    gap: 5px;
-    font-size: 12px;
-  }
-  .outline {
-    padding: 7px 10px;
-    font-size: 12px;
-  }
-  .titleline h1 {
-    font-size: clamp(22px,6.3vw,34px);
-  }
-  .meta {
-    gap: 8px;
-    font-size: 11px;
-  }
-
-/* Study findings */
-  .summary {
-    grid-template-columns: 1fr 1fr;
-  }
-  .summary>div:nth-child(odd) {
-    padding: 0;
-    border: 0;
-  }
-  .filter {
-    width: 100%;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-  .filter select {
-    font-size: 12px;
-    flex: 1;
-    min-width: 0;
-    padding: 0 4px;
-  }
-  .step {
-    margin: auto;
-  }
-  .cardhead {
-    padding: 15px;
-    min-height: 57px;
-  }
-  h2 {
-    font-size: 16px;
-  }
-  .switch button {
-    padding: 5px 9px;
-  }
-  .controls,.legend {
-    padding-inline: 13px;
-    gap: 9px;
-  }
-  .controls label {
-    font-size: 0;
-  }
-  .legend {
-    font-size: 10px;
-  }
-  #scale {
-    font-size: 9px;
-  }
-  .legend i {
-    width: 7px;
-    height: 7px;
-  }
-  footer {
-    display: grid;
-    gap: 4px;
-  }
-  .analysisbar button {
-    padding: 7px;
-    font-size: 12px;
-  }
-  .numbers {
-    padding: 0 13px;
-    gap: 15px;
-  }
-  .numbers strong {
-    font-size: 23px;
-  }
-  .numbers small {
-    font-size: 9px;
-  }
-  #hist,#matrix {
-    padding: 8px;
-  }
-  .fold {
-    grid-template-columns: 63px 1fr 49px 51px;
-    gap: 9px;
-    font-size: 11px;
-    padding: 9px 14px;
-  }
-  .fold strong {
-    font-size: 11px;
-  }
-  .cardhead .mono {
-    font-size: 9px;
-  }
-  .steps,.intro {
-    padding: 18px;
-  }
-  .steps>div {
-    gap: 10px;
-  }
-  .vocabulary div {
-    font-size: 13px;
-    padding: 10px;
-    gap: 5px;
-  }
-  .intro h2 {
-    font-size: 24px;
-  }
-  td {
-    height: 36px;
-  }
-  th {
-    font-size: 11px;
-  }
-  #hist svg {
-    font-size: 15px;
-  }
-  .brand {
-    font-size: 17px;
-    gap: 5px;
-  }
-  .scoretitle small {
-    font-size: 10px;
-  }
-}
+<style>/* NeuroSpeech: a paper field notebook with an embedded recording instrument. */
+:root{color-scheme:light;--bg:#f3f1e9;--panel:#faf9f4;--line:#c9cdc1;--gold:#9c611f;--mint:#416e58;--low:#58635a;--white:#1b2d25;--ink:#1b2d25;--mono:"SF Mono",Menlo,Consolas,monospace;--serif:"Iowan Old Style","Palatino Linotype",Georgia,serif;--sans:"Avenir Next",Avenir,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}h1,h2,h3,p{margin:0}button,select,input{font:inherit;color:inherit;accent-color:var(--gold);cursor:pointer}button{border:0;background:transparent;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:500}button:hover,a:hover{color:#794717}button:disabled{opacity:.4;cursor:default}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:4px}[hidden]{display:none!important}svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.65;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none}a{color:inherit;text-underline-offset:4px}::selection{background:#d6dbcb;color:var(--ink)}
+.wrap{max-width:1360px;width:calc(100% - 100px);margin:0 auto}.head,.brand,nav,.titleline,.overline,.meta,.filterline,.filter,.step,.cardhead,.switch,.controls,.legend,.legend span,.scoretitle,.analysisbar,footer,.numbers,.guess,.score,.vocabulary,.vocabulary div{display:flex;align-items:center}.head,.titleline,.filterline,.cardhead,.scoretitle,.analysisbar,footer{justify-content:space-between}.head{height:68px;gap:20px;border-bottom:1px solid var(--line)}.brand{font:31px/.95 var(--serif);letter-spacing:-.055em;gap:10px;white-space:nowrap}.logo{width:24px;height:28px;color:var(--mint);stroke-width:2.3}.brand small{margin-left:5px;color:var(--low);font-size:9px;letter-spacing:.11em}.head nav{height:100%;gap:30px}.head nav button{height:100%;font-size:13px;position:relative;color:var(--low)}.head nav button svg{display:none}.head nav button[aria-current=page]{color:var(--ink);font-weight:650}.head nav button[aria-current=page]::after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:2px;background:var(--mint)}.outline,.square,select{border:1px solid #b6bfb3;border-radius:0;background:transparent;font-size:13px;padding:8px 12px}.outline{background:var(--ink);color:var(--panel);border-color:var(--ink);height:37px;white-space:nowrap}.outline:hover{background:#374d40;color:#fff}.outline svg{width:15px}.titleline{padding:34px 0 25px;align-items:flex-end;gap:28px}.overline,.mono,small{font:11px/1.45 var(--mono);color:var(--low);letter-spacing:.035em}.overline,small{text-transform:uppercase}.overline{gap:12px}.overline span{height:1px;width:20px;background:#a8b1a4}.overline b{color:var(--mint);font-weight:500}.titleline h1{font:400 clamp(35px,4.2vw,62px)/1.02 var(--serif);letter-spacing:-.05em;margin-top:8px}.meta{color:var(--low);font-size:12px;gap:9px;white-space:nowrap;padding-bottom:4px}.meta i{height:4px;width:4px;background:#96a392;border-radius:50%}
+/* An editorial finding, not four identical stat cards. */
+.summary{display:grid;grid-template-columns:1.1fr .7fr .9fr .85fr minmax(150px,1.3fr);gap:24px;align-items:center;background:#e4e8dd;padding:17px 24px;border-left:4px solid var(--mint)}.summary>div{min-width:0}.summary strong,.numbers strong{display:block;font:400 31px/1.05 var(--serif);letter-spacing:-.045em;margin-top:6px}.summary>div:first-child strong{font-size:47px;line-height:.95;color:var(--mint)}.summary strong span,.numbers strong span{font-size:.64em;color:var(--low);margin-left:2px}.summary #acc span{color:var(--mint)}.detail{font-size:13px;line-height:1.35;text-align:left;justify-self:end;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #9baf98;max-width:200px;color:var(--ink)}.detail svg{width:16px}.filterline{margin:26px 0 14px;gap:12px;flex-wrap:wrap}.filter{gap:8px;flex-wrap:wrap}.filter select,.controls select{height:35px;padding:0 10px;background:var(--panel)}select:hover,.square:hover{border-color:var(--mint);background:#e9ece3}.filter button{font-size:12px;color:#7c4b15;text-decoration:underline;text-underline-offset:3px}.step{gap:12px}.square{padding:7px 9px}.left{transform:rotate(180deg)}#counter{min-width:105px;text-align:center;font-size:13px;font-weight:600}#counter span{font-weight:400;color:var(--low)}#none{padding:24px;background:var(--panel)}
+/* Recording: coherent paper instrument, a single work surface, not floating panels. */
+.grid{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(282px,.95fr);gap:24px;align-items:start}article{min-width:0;background:transparent;overflow:visible}.signal{background:var(--panel);padding:0 0 8px}.prediction{padding:0 0 8px 24px;border-left:1px solid var(--line);min-height:100%}.cardhead{min-height:48px;padding:10px 0 12px;gap:10px}.signal .cardhead{padding-inline:16px}h2{font:400 25px/1.15 var(--serif);letter-spacing:-.025em}.switch{gap:0;flex-wrap:wrap}.switch button{font-size:12px;line-height:1.35;color:var(--low);padding:7px 11px;border-bottom:1px solid transparent;min-height:34px}.switch button[aria-pressed=true]{color:var(--ink);border-color:var(--mint);font-weight:650;background:#e8ece1}.plot{height:clamp(325px,40vh,460px);background:#faf9f4;position:relative}.plot canvas{display:block;width:100%;height:100%;cursor:crosshair}.controls{padding:12px 16px 6px;gap:12px}#play{background:var(--ink);color:var(--panel);width:36px;height:34px;font-size:14px;flex:none}#play:hover{background:var(--mint);color:#fff}.controls output{font:12px var(--mono);min-width:53px}.controls input{min-width:20px;flex:1;height:4px}.controls label{white-space:nowrap;font-size:12px;color:var(--low)}.controls select{height:30px;padding:0 5px;font-size:12px;margin-left:4px}.legend{padding:9px 16px 4px;gap:18px;color:var(--low);font-size:11px}.legend i{width:10px;height:10px;margin-right:6px}.cue{background:#a7b6c9}.model{background:#e0bb7c}#scale{margin-left:auto;font:11px var(--mono);white-space:nowrap}.tag{font:11px/1.35 var(--mono);color:#9b4231;text-transform:uppercase;letter-spacing:.06em}.tag:before{content:'× ';font-weight:700}.tag.good{color:#2a6547}.tag.good:before{content:'✓ '}#prediction{padding:12px 0 22px}.guess{gap:15px;align-items:flex-start}.guess svg{width:38px;height:38px;color:var(--mint);stroke-width:1.25;margin-top:4px}.guess strong{display:block;font:400 clamp(32px,3.1vw,48px)/1 var(--serif);letter-spacing:-.045em}.guess p{font-size:13px;color:var(--low);margin-top:8px}.guess p b{color:var(--ink);font-weight:600}.scoretitle{margin:5px 0 10px;gap:8px}.scoretitle small+small{text-transform:none;letter-spacing:0}.score{gap:10px;min-height:33px;color:var(--low);font-size:13px}.score span{width:65px}.score strong{font:12px var(--mono);text-align:right;width:48px}.track{position:relative;flex:1;background:#dce1d5;height:5px;overflow:visible}.track i{position:absolute;height:100%;background:#8f9c91}.track:after{content:'';position:absolute;left:25%;top:-3px;bottom:-3px;width:1px;background:#6c806e}.top{font-weight:600;color:var(--ink)}.top .track i{background:var(--mint)}.note,.caption,.references p,.protocol p,#studytext{color:var(--low);line-height:1.65}.note,.caption{font-size:12px}.prediction .note{margin:17px 0}.prediction #trialid{margin-top:19px;padding-top:12px;border-top:1px solid var(--line);letter-spacing:0}.caption{margin:12px 0}.footer,footer{padding:19px 0 30px;margin-top:27px;border-top:1px solid var(--line);color:var(--low);font-size:11px;gap:15px}
+/* Results are a report spread: one large distribution plot and a smaller error ledger. */
+.analysisbar{gap:16px;padding:0 0 14px;border-bottom:1px solid var(--line);align-items:center}.analysisbar button{font-size:14px;padding:8px 15px}.analysisbar .switch button:first-child{padding-left:10px}#studytext{font:400 25px/1.35 var(--serif);color:var(--ink);max-width:920px;margin:22px 0 28px;letter-spacing:-.015em}.resultsgrid{grid-template-columns:minmax(0,1.35fr) minmax(300px,1fr);gap:35px;align-items:start}.resultsgrid article:first-child{background:var(--panel);padding:14px 20px 20px}.resultsgrid article:last-child{padding:14px 0 0}.numbers{gap:30px;align-items:baseline;margin:10px 0 6px}.numbers>div{flex:1}.numbers strong{font-size:33px}.numbers div:first-child strong{color:var(--mint)}.resultsgrid .note{margin-top:12px;font-size:13px}#hist{padding:10px 0 0}#hist svg{display:block;width:100%;height:auto;stroke:none;fill:var(--low);font:12px var(--mono)}#matrix{overflow-x:auto;padding:10px 0}table{border-collapse:separate;border-spacing:3px;width:100%;font-size:13px;text-align:center}th{font-weight:500;color:var(--low);font-size:12px}th:first-child{text-align:left;padding-right:9px}td{height:43px;border-radius:0;color:var(--ink)}td button{font:14px var(--mono);width:100%;height:100%;color:inherit}td button:hover{outline:1px solid var(--mint);color:inherit}.sessions{margin-top:32px;padding-top:16px;border-top:1px solid var(--line)}.sessions .cardhead{padding:0 0 10px}.fold{display:grid;grid-template-columns:100px minmax(40px,1fr) 75px 100px;gap:18px;align-items:center;padding:10px 0;font-size:13px}.fold .track i{background:var(--mint)}.fold strong{font:13px var(--mono)}.fold span:last-child{text-align:right;color:var(--low)}
+/* Methods read like an authored protocol, with a narrow question column. */
+.protocol{display:grid;grid-template-columns:minmax(240px,.8fr) minmax(0,1.6fr);align-items:start;gap:55px}.intro{padding:24px 0 0}.intro h2{font:400 39px/1.05 var(--serif);letter-spacing:-.035em;margin:16px 0}.intro p,.steps p{font-size:15px}.vocabulary{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:26px 0;border-top:1px solid var(--line)}.vocabulary div{padding:12px 0;gap:9px}.vocabulary svg{color:var(--mint);width:26px;height:26px}.vocabulary small{display:block;font-size:10px}.steps{padding:2px 0}.steps>div{display:grid;grid-template-columns:35px 1fr;gap:14px;padding:20px 0 21px;border-bottom:1px solid var(--line)}.steps>div:first-child{padding-top:0}.steps b{font:13px var(--mono);padding-top:5px;color:var(--mint);font-weight:400}.steps h3{font:400 25px/1.16 var(--serif);letter-spacing:-.02em;margin-bottom:8px}.references{padding:24px 0 0;margin-top:27px;border-top:1px solid var(--line)}.references p{margin-top:10px;max-width:900px}.references a{color:#315943}
+@media(max-width:1050px){.wrap{width:calc(100% - 56px)}.summary{gap:14px;padding:16px 18px}.summary strong{font-size:27px}.summary>div:first-child strong{font-size:41px}.grid{gap:18px;grid-template-columns:minmax(0,1.7fr) minmax(260px,1fr)}.prediction{padding-left:18px}.resultsgrid{grid-template-columns:minmax(0,1.2fr) minmax(280px,1fr);gap:22px}.numbers{gap:15px}.meta{white-space:normal}.protocol{gap:30px}}
+@media(max-width:780px){.wrap{width:calc(100% - 36px)}.head{height:auto;flex-wrap:wrap;padding-top:14px;gap:8px}.head nav{order:3;width:100%;height:47px;gap:27px;justify-content:flex-start}.brand{font-size:29px}.brand small{display:none}.titleline{padding:24px 0 20px;align-items:flex-start;flex-direction:column;gap:8px}.titleline h1{font-size:clamp(33px,6.6vw,47px)}.summary{grid-template-columns:1.15fr .9fr .95fr 1fr;gap:13px 11px}.summary .detail{grid-column:1/-1;max-width:none;justify-self:stretch;border:0;padding:4px 0}.grid,.resultsgrid,.protocol{grid-template-columns:1fr;gap:22px}.prediction{border-left:0;border-top:1px solid var(--line);padding:12px 0;min-height:0}.plot{height:355px}.resultsgrid article:last-child{padding-top:8px}.protocol{gap:8px}.intro{padding-top:12px}.intro h2{font-size:33px}.vocabulary{max-width:400px}.analysisbar{flex-wrap:wrap}.analysisbar #kind{padding:0 0 3px}.analysisbar button{padding:8px 10px}.resultsgrid article:first-child{padding:12px 16px 18px}}
+@media(max-width:480px){body{font-size:14px}.wrap{width:calc(100% - 28px)}.head{gap:10px}.brand{font-size:27px}.logo{width:22px}.head nav{justify-content:space-between;gap:8px}.head nav button{font-size:12px}.outline{padding:7px 9px;font-size:12px}.titleline{padding:19px 0 15px}.titleline h1{font-size:36px}.meta{font-size:11px;gap:7px}.titleline .overline{font-size:10px}.summary{grid-template-columns:1fr 1fr;gap:14px;padding:14px 13px;border-left-width:3px}.summary strong{font-size:27px}.summary>div:first-child strong{font-size:39px}.summary small{font-size:10px}.summary .detail{font-size:12px}.filterline{margin:19px 0 11px;gap:10px}.filter{width:100%;gap:5px}.filter select{flex:1;min-width:0;font-size:11.5px;padding:0 4px;max-width:100%}.step{margin-left:auto;gap:9px}.square{min-width:39px;min-height:36px}.cardhead{min-height:42px}.signal .cardhead{padding-inline:10px}.switch button{font-size:11px;padding:6px 7px}.plot{height:320px}.controls{padding-inline:10px;gap:8px}.controls output{font-size:11px;min-width:47px}.controls label{font-size:0}.controls select{margin:0}.legend{padding-inline:10px;gap:8px;font-size:10px}.legend i{width:8px;height:8px;margin-right:3px}#scale{font-size:10px}.caption{font-size:11px}.numbers{gap:10px}.numbers strong{font-size:29px}.numbers small{font-size:9px}.resultsgrid .cardhead{align-items:flex-start}.cardhead .mono{font-size:9px;white-space:nowrap}.resultsgrid .note{font-size:12px}#hist svg{font-size:15px}.analysisbar .switch{flex-wrap:nowrap}.analysisbar button{font-size:12px;padding:8px}.fold{grid-template-columns:70px 1fr 55px 58px;gap:8px;font-size:11px}.fold strong{font-size:11px}td{height:36px}td button{font-size:13px}th{font-size:11px}.steps>div{grid-template-columns:25px 1fr;gap:10px}.steps h3{font-size:23px}.intro h2{font-size:32px}.intro p,.steps p{font-size:14px}.vocabulary{margin:15px 0}.guess strong{font-size:40px}footer{display:grid;gap:6px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
@@ -933,7 +33,7 @@ a {
 <symbol id="page" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM9 11h6m-6 4h6M14 3v5h5"/></symbol>
 </defs></svg>
 <header><div class="wrap head">
-<div class="brand"><svg class="logo" viewBox="0 0 42 36" aria-hidden="true"><path d="M2 17v3m5-8v13m5-17v21m5-26v30m5-23v15m5-18v21m5-16v10m5-7v4"/></svg>NeuroSpeech</div>
+<div class="brand"><svg class="logo" viewBox="0 0 42 36" aria-hidden="true"><path d="M2 17v3m5-8v13m5-17v21m5-26v30m5-23v15m5-18v21m5-16v10m5-7v4"/></svg>NeuroSpeech <small>FIELD REPORT 01</small></div>
 <nav aria-label="Research report">
 <button data-tab="trials"><svg><use href="#pulse"/></svg>Trial explorer</button>
 <button data-tab="results"><svg><use href="#bars"/></svg>Results</button>
@@ -943,14 +43,14 @@ a {
 </div></header>
 <main class="wrap">
 <div class="titleline"><div><div class="overline"><b>Huriel Gonzalez Barcenas</b><span></span>Pilot 01</div>
-<h1>Decoding four imagined words</h1></div>
+<h1>Can EEG distinguish four imagined words?</h1></div>
 <div class="meta"><span>Participant 01</span><i></i><span>3 sessions</span><i></i><span>128 EEG channels</span></div></div>
 <section id="trials">
 <div class="summary"><div><small>Held-out accuracy</small><strong id="acc"></strong></div>
 <div><small>Chance</small><strong>25<span>%</span></strong></div>
 <div><small>Correct predictions</small><strong id="count"></strong></div>
 <div><small>Permutation p</small><strong id="pv"></strong></div>
-<button class="detail" data-goto="results">Why 27% is inconclusive<svg><use href="#arrow"/></svg></button></div>
+<button class="detail" data-goto="results">Read the evidence: why 27% is inconclusive<svg><use href="#arrow"/></svg></button></div>
 <div class="filterline">
 <div class="filter"><select id="session" aria-label="Filter by session"><option value="">All sessions</option></select>
 <select id="word" aria-label="Filter by prompted word"><option value="">All words</option></select>
@@ -978,21 +78,21 @@ a {
 <div id="prediction" aria-live="polite"></div>
 <div class="scoretitle"><small>Class scores</small><small>Linear ridge</small></div>
 <div id="scores"></div>
-<p class="note">The model picks the highest score. These values can fall below zero. They don’t measure confidence.</p>
+<p class="note">The highest score determines the prediction. Scores may be negative and are not confidence estimates.</p>
 <div id="trialid" class="mono"></div>
 </article>
 </div>
-<p class="caption">The gold window marks the two seconds the model used. Move over a trace to read the voltage, or click to move the playhead.</p>
+<p class="caption">The shaded interval marks the two seconds used by the classifier. Hover to inspect voltage; click or tap to move the playhead.</p>
 </section>
 <section id="results" hidden>
 <div class="analysisbar"><div class="switch"><button data-analysis="eeg">Inner speech</button><button data-analysis="peripheral">Eyes &amp; lips</button><button data-analysis="visual">Visualization</button></div>
 <span class="mono" id="kind"></span></div>
 <p id="studytext"></p>
 <div class="grid resultsgrid">
-<article><div class="cardhead"><h2>What if the labels were random?</h2><span class="mono">999 SHUFFLES</span></div>
+<article><div class="cardhead"><h2>The chance distribution</h2><span class="mono">999 SHUFFLES</span></div>
 <div class="numbers" id="nullStats"></div>
 <div id="hist"></div><p id="testtext" class="note"></p></article>
-<article><div class="cardhead"><h2>Which words got mixed up?</h2></div>
+<article><div class="cardhead"><h2>Prediction errors</h2></div>
 <div id="matrix"></div><p class="note" id="matrixnote"></p></article></div>
 <article class="sessions"><div class="cardhead"><h2>Held-out sessions</h2><span class="mono">ONE PERSON · ONE DAY</span></div>
 <div id="folds"></div></article>
@@ -1127,7 +227,7 @@ function traceLayer() {
   const W=graph.clientWidth, H=graph.clientHeight, dpr=window.devicePixelRatio || 1;
   if (!W || !H) return;
   const c = lineContext, eeg = source === "eeg", gain = Number($("gain").value);
-  const left = eeg ? 41 : 61, right = W-20, top=14, bottom=H-32;
+  const left = eeg ? 41 : 61, right = W-20, top=16, bottom=H-32;
   const cols = eeg ? [0,1,2,3,4,5,6,7] : [8,9,10], spacing=(bottom-top)/cols.length;
   const span = (eeg ? 36 : 250) / gain;
   const x = t => left + t/4.5*(right-left);
@@ -1135,27 +235,28 @@ function traceLayer() {
   graph.width = layer.width = Math.round(W*dpr);
   graph.height = layer.height = Math.round(H*dpr);
   c.setTransform(dpr,0,0,dpr,0,0);
-  c.fillStyle="#0e1013";c.fillRect(0,0,W,H);
-  for (const [a,b,color] of [[.5,1,"#858ed217"],[1.5,3.5,"#f3cb8710"]]) {
+  c.fillStyle="#faf9f4";c.fillRect(0,0,W,H);
+  for (const [a,b,color] of [[.5,1,"#a4b3ca38"],[1.5,3.5,"#e0bb7c38"]]) {
     c.fillStyle = color; c.fillRect(x(a),0,x(b)-x(a),bottom+5);
   }
   c.textAlign="center";c.font="10px ui-monospace, monospace";
   for(let j=0;j<=45;j++){
     const t=j/10, major=j%5===0;
-    c.fillStyle=major?"#ffffff15":"#ffffff06"; c.fillRect(x(t),0,1,bottom+6);
+    if (!major) continue;
+    c.fillStyle=major?"#54695a20":"#54695a05"; c.fillRect(x(t),0,1,bottom+6);
     if (major && (W>440 || j%10===0 || j===45)) {
-      c.fillStyle="#9c9fa7"; c.fillText(t.toFixed(1)+(j===45?"s":""),x(t),H-10);
+      c.fillStyle="#58635a"; c.fillText(t.toFixed(1)+(j===45?"s":""),x(t),H-10);
     }
   }
   for (const a of [1.5,3.5]) {
-    c.strokeStyle="#cba76688"; c.setLineDash([3,4]); c.beginPath(); c.moveTo(x(a),0);
+    c.strokeStyle="#9c611f80"; c.setLineDash([3,4]); c.beginPath(); c.moveTo(x(a),0);
     c.lineTo(x(a),bottom+6); c.stroke(); c.setLineDash([]);
   }
   cols.forEach((ch,j)=>{
     const baseline = top+(j+.5)*spacing;
-    c.fillStyle="#ffffff12"; c.fillRect(left,baseline,right-left,1);
-    c.fillStyle="#b9c1c8"; c.fillText(channels[ch],left/2,baseline+3);
-    c.strokeStyle=eeg ? (j%2?"#82c6c3":"#97e2d3") : "#f1cf94";
+    c.fillStyle="#54695a20"; c.fillRect(left,baseline,right-left,1);
+    c.fillStyle="#35483d"; c.fillText(channels[ch],left/2,baseline+3);
+    c.strokeStyle=eeg ? (j%2?"#345b48":"#345b48") : "#9c611f";
     c.lineWidth=1.05;c.lineJoin="round"; c.beginPath();
     for(let k=0;k<576;k++){
       const y=baseline-sample(ch,k)*spacing/(2*span);
@@ -1178,15 +279,15 @@ function draw(){
     ctx.fillStyle=color;ctx.fillRect(tx,0,1.4,bottom+6);
     ctx.beginPath();ctx.moveTo(tx-4,0);ctx.lineTo(tx+4,0);ctx.lineTo(tx,6);ctx.fill();
   };
-  cursor(x(time),"#f2ca83");
+  cursor(x(time),"#9c611f");
   if (pointer && !playing) {
     const tx=pointer[0], row=Math.max(0,Math.min(cols.length-1,Math.floor((pointer[1]-top)/spacing)));
     const ch=cols[row], k=Math.min(575,Math.round(576*(tx-left)/(right-left)));
-    cursor(tx,"#d7d8d866");
+    cursor(tx,"#52645288");
     const label=channels[ch]+"   "+(k/128).toFixed(2)+" s    "+sample(ch,k).toFixed(1)+" µV";
     ctx.font="11px ui-monospace,monospace";
     const w=ctx.measureText(label).width+20, xx=Math.min(W-w-4,Math.max(4,tx-w/2)), yy=pointer[1]<52?H-63:7;
-    ctx.fillStyle="#303439";ctx.fillRect(xx,yy,w,26);ctx.fillStyle="#f8f7f3";ctx.fillText(label,xx+10,yy+17);
+    ctx.fillStyle="#1b2d25";ctx.fillRect(xx,yy,w,26);ctx.fillStyle="#faf9f4";ctx.fillText(label,xx+10,yy+17);
   }
   $("seek").value=Math.round(time*100);
   $("clock").textContent=time.toFixed(2)+" s";
@@ -1224,19 +325,19 @@ function histogram(r) {
   const bins = Array(201).fill(0);
   r.null.forEach(v => bins[Math.round(v*200)]++);
   const max=Math.max(...bins), X=j=>42+(j-20)*9.25, base=194;
-  let svg='<svg viewBox="0 0 620 236" role="img" aria-label="Histogram of shuffled balanced accuracy. Gold bars match or exceed the measured score.">';
+  let svg='<svg viewBox="0 0 620 236" role="img" aria-label="Histogram of shuffled balanced accuracy. Ochre bars match or exceed the measured score.">';
   for(let j=0;j<=max;j+=20){
     const y=base-148*j/max;
-    svg+='<line x1="38" x2="604" y1="'+y+'" y2="'+y+'" stroke="#33363a"/><text x="28" y="'+(y+4)+'" text-anchor="end">'+j+'</text>';
+    svg+='<line x1="38" x2="604" y1="'+y+'" y2="'+y+'" stroke="#c9cdc1"/><text x="28" y="'+(y+4)+'" text-anchor="end">'+j+'</text>';
   }
   for(let j=20;j<=80;j+=10) svg+='<text x="'+X(j)+'" y="218" text-anchor="middle">'+(j/2)+'%</text>';
   bins.forEach((n,j)=>{
     if(!n) return;
     const h=148*n/max;
-    svg+='<rect x="'+(X(j)-3.95)+'" y="'+(base-h)+'" width="7.9" height="'+h+'" rx="1.5" fill="'+
-      (j>=r.correct?"#eac17b":"#669e99")+'"><title>'+j/2+'% accuracy · '+n+' shuffles</title></rect>';
+    svg+='<rect x="'+(X(j)-3.95)+'" y="'+(base-h)+'" width="7.9" height="'+h+'" fill="'+
+      (j>=r.correct?"#bc8c46":"#648574")+'"><title>'+j/2+'% accuracy · '+n+' shuffles</title></rect>';
   });
-  for(const [v,label,color,side] of [[50,"Chance","#d3dbde","end"],[r.correct,"Observed","#f3cb87","start"]]){
+  for(const [v,label,color,side] of [[50,"Chance","#58635a","end"],[r.correct,"Observed","#9c611f","start"]]){
     svg+='<path d="M'+X(v)+' 30V194" stroke="'+color+'" stroke-dasharray="4 4"/><text x="'+X(v)+'" y="21" text-anchor="'+side+'" fill="'+color+'">'+label+'</text>';
   }
   $("hist").innerHTML=svg+'</svg>';
@@ -1257,7 +358,7 @@ function showResults(){
   r.matrix.forEach((row,i)=>{
     grid+='<tr><th>'+words[i]+'</th>';
     row.forEach((n,j)=>{
-      const color=i===j?"144,217,199":"213,215,225";
+      const color=i===j?"65,110,88":"117,131,118";
       const text=words[i]+" → "+words[j]+": "+n+" trials";
       grid+='<td style="background:rgba('+color+','+(.045+n/55)+')" title="'+text+'">'+(visual?n:'<button data-pair="'+i+','+j+'" aria-label="'+text+'">'+n+'</button>')+'</td>';
     });

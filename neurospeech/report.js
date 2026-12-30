@@ -110,7 +110,7 @@ function traceLayer() {
   const W=graph.clientWidth, H=graph.clientHeight, dpr=window.devicePixelRatio || 1;
   if (!W || !H) return;
   const c = lineContext, eeg = source === "eeg", gain = Number($("gain").value);
-  const left = eeg ? 41 : 61, right = W-20, top=14, bottom=H-32;
+  const left = eeg ? 41 : 61, right = W-20, top=16, bottom=H-32;
   const cols = eeg ? [0,1,2,3,4,5,6,7] : [8,9,10], spacing=(bottom-top)/cols.length;
   const span = (eeg ? 36 : 250) / gain;
   const x = t => left + t/4.5*(right-left);
@@ -118,27 +118,28 @@ function traceLayer() {
   graph.width = layer.width = Math.round(W*dpr);
   graph.height = layer.height = Math.round(H*dpr);
   c.setTransform(dpr,0,0,dpr,0,0);
-  c.fillStyle="#0e1013";c.fillRect(0,0,W,H);
-  for (const [a,b,color] of [[.5,1,"#858ed217"],[1.5,3.5,"#f3cb8710"]]) {
+  c.fillStyle="#faf9f4";c.fillRect(0,0,W,H);
+  for (const [a,b,color] of [[.5,1,"#a4b3ca38"],[1.5,3.5,"#e0bb7c38"]]) {
     c.fillStyle = color; c.fillRect(x(a),0,x(b)-x(a),bottom+5);
   }
   c.textAlign="center";c.font="10px ui-monospace, monospace";
   for(let j=0;j<=45;j++){
     const t=j/10, major=j%5===0;
-    c.fillStyle=major?"#ffffff15":"#ffffff06"; c.fillRect(x(t),0,1,bottom+6);
+    if (!major) continue;
+    c.fillStyle=major?"#54695a20":"#54695a05"; c.fillRect(x(t),0,1,bottom+6);
     if (major && (W>440 || j%10===0 || j===45)) {
-      c.fillStyle="#9c9fa7"; c.fillText(t.toFixed(1)+(j===45?"s":""),x(t),H-10);
+      c.fillStyle="#58635a"; c.fillText(t.toFixed(1)+(j===45?"s":""),x(t),H-10);
     }
   }
   for (const a of [1.5,3.5]) {
-    c.strokeStyle="#cba76688"; c.setLineDash([3,4]); c.beginPath(); c.moveTo(x(a),0);
+    c.strokeStyle="#9c611f80"; c.setLineDash([3,4]); c.beginPath(); c.moveTo(x(a),0);
     c.lineTo(x(a),bottom+6); c.stroke(); c.setLineDash([]);
   }
   cols.forEach((ch,j)=>{
     const baseline = top+(j+.5)*spacing;
-    c.fillStyle="#ffffff12"; c.fillRect(left,baseline,right-left,1);
-    c.fillStyle="#b9c1c8"; c.fillText(channels[ch],left/2,baseline+3);
-    c.strokeStyle=eeg ? (j%2?"#82c6c3":"#97e2d3") : "#f1cf94";
+    c.fillStyle="#54695a20"; c.fillRect(left,baseline,right-left,1);
+    c.fillStyle="#35483d"; c.fillText(channels[ch],left/2,baseline+3);
+    c.strokeStyle=eeg ? (j%2?"#345b48":"#345b48") : "#9c611f";
     c.lineWidth=1.05;c.lineJoin="round"; c.beginPath();
     for(let k=0;k<576;k++){
       const y=baseline-sample(ch,k)*spacing/(2*span);
@@ -161,15 +162,15 @@ function draw(){
     ctx.fillStyle=color;ctx.fillRect(tx,0,1.4,bottom+6);
     ctx.beginPath();ctx.moveTo(tx-4,0);ctx.lineTo(tx+4,0);ctx.lineTo(tx,6);ctx.fill();
   };
-  cursor(x(time),"#f2ca83");
+  cursor(x(time),"#9c611f");
   if (pointer && !playing) {
     const tx=pointer[0], row=Math.max(0,Math.min(cols.length-1,Math.floor((pointer[1]-top)/spacing)));
     const ch=cols[row], k=Math.min(575,Math.round(576*(tx-left)/(right-left)));
-    cursor(tx,"#d7d8d866");
+    cursor(tx,"#52645288");
     const label=channels[ch]+"   "+(k/128).toFixed(2)+" s    "+sample(ch,k).toFixed(1)+" µV";
     ctx.font="11px ui-monospace,monospace";
     const w=ctx.measureText(label).width+20, xx=Math.min(W-w-4,Math.max(4,tx-w/2)), yy=pointer[1]<52?H-63:7;
-    ctx.fillStyle="#303439";ctx.fillRect(xx,yy,w,26);ctx.fillStyle="#f8f7f3";ctx.fillText(label,xx+10,yy+17);
+    ctx.fillStyle="#1b2d25";ctx.fillRect(xx,yy,w,26);ctx.fillStyle="#faf9f4";ctx.fillText(label,xx+10,yy+17);
   }
   $("seek").value=Math.round(time*100);
   $("clock").textContent=time.toFixed(2)+" s";
@@ -207,19 +208,19 @@ function histogram(r) {
   const bins = Array(201).fill(0);
   r.null.forEach(v => bins[Math.round(v*200)]++);
   const max=Math.max(...bins), X=j=>42+(j-20)*9.25, base=194;
-  let svg='<svg viewBox="0 0 620 236" role="img" aria-label="Histogram of shuffled balanced accuracy. Gold bars match or exceed the measured score.">';
+  let svg='<svg viewBox="0 0 620 236" role="img" aria-label="Histogram of shuffled balanced accuracy. Ochre bars match or exceed the measured score.">';
   for(let j=0;j<=max;j+=20){
     const y=base-148*j/max;
-    svg+='<line x1="38" x2="604" y1="'+y+'" y2="'+y+'" stroke="#33363a"/><text x="28" y="'+(y+4)+'" text-anchor="end">'+j+'</text>';
+    svg+='<line x1="38" x2="604" y1="'+y+'" y2="'+y+'" stroke="#c9cdc1"/><text x="28" y="'+(y+4)+'" text-anchor="end">'+j+'</text>';
   }
   for(let j=20;j<=80;j+=10) svg+='<text x="'+X(j)+'" y="218" text-anchor="middle">'+(j/2)+'%</text>';
   bins.forEach((n,j)=>{
     if(!n) return;
     const h=148*n/max;
-    svg+='<rect x="'+(X(j)-3.95)+'" y="'+(base-h)+'" width="7.9" height="'+h+'" rx="1.5" fill="'+
-      (j>=r.correct?"#eac17b":"#669e99")+'"><title>'+j/2+'% accuracy · '+n+' shuffles</title></rect>';
+    svg+='<rect x="'+(X(j)-3.95)+'" y="'+(base-h)+'" width="7.9" height="'+h+'" fill="'+
+      (j>=r.correct?"#bc8c46":"#648574")+'"><title>'+j/2+'% accuracy · '+n+' shuffles</title></rect>';
   });
-  for(const [v,label,color,side] of [[50,"Chance","#d3dbde","end"],[r.correct,"Observed","#f3cb87","start"]]){
+  for(const [v,label,color,side] of [[50,"Chance","#58635a","end"],[r.correct,"Observed","#9c611f","start"]]){
     svg+='<path d="M'+X(v)+' 30V194" stroke="'+color+'" stroke-dasharray="4 4"/><text x="'+X(v)+'" y="21" text-anchor="'+side+'" fill="'+color+'">'+label+'</text>';
   }
   $("hist").innerHTML=svg+'</svg>';
@@ -240,7 +241,7 @@ function showResults(){
   r.matrix.forEach((row,i)=>{
     grid+='<tr><th>'+words[i]+'</th>';
     row.forEach((n,j)=>{
-      const color=i===j?"144,217,199":"213,215,225";
+      const color=i===j?"65,110,88":"117,131,118";
       const text=words[i]+" → "+words[j]+": "+n+" trials";
       grid+='<td style="background:rgba('+color+','+(.045+n/55)+')" title="'+text+'">'+(visual?n:'<button data-pair="'+i+','+j+'" aria-label="'+text+'">'+n+'</button>')+'</td>';
     });

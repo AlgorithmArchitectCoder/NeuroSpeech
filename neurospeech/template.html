@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="light">
 <title>NeuroSpeech · Imagined speech pilot</title>
 <style>/* STYLE */</style>
 </head>
@@ -17,7 +17,7 @@
 <symbol id="page" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM9 11h6m-6 4h6M14 3v5h5"/></symbol>
 </defs></svg>
 <header><div class="wrap head">
-<div class="brand"><svg class="logo" viewBox="0 0 42 36" aria-hidden="true"><path d="M2 17v3m5-8v13m5-17v21m5-26v30m5-23v15m5-18v21m5-16v10m5-7v4"/></svg>NeuroSpeech</div>
+<div class="brand"><svg class="logo" viewBox="0 0 42 36" aria-hidden="true"><path d="M2 17v3m5-8v13m5-17v21m5-26v30m5-23v15m5-18v21m5-16v10m5-7v4"/></svg>NeuroSpeech <small>FIELD REPORT 01</small></div>
 <nav aria-label="Research report">
 <button data-tab="trials"><svg><use href="#pulse"/></svg>Trial explorer</button>
 <button data-tab="results"><svg><use href="#bars"/></svg>Results</button>
@@ -27,14 +27,14 @@
 </div></header>
 <main class="wrap">
 <div class="titleline"><div><div class="overline"><b>Huriel Gonzalez Barcenas</b><span></span>Pilot 01</div>
-<h1>Decoding four imagined words</h1></div>
+<h1>Can EEG distinguish four imagined words?</h1></div>
 <div class="meta"><span>Participant 01</span><i></i><span>3 sessions</span><i></i><span>128 EEG channels</span></div></div>
 <section id="trials">
 <div class="summary"><div><small>Held-out accuracy</small><strong id="acc"></strong></div>
 <div><small>Chance</small><strong>25<span>%</span></strong></div>
 <div><small>Correct predictions</small><strong id="count"></strong></div>
 <div><small>Permutation p</small><strong id="pv"></strong></div>
-<button class="detail" data-goto="results">Why 27% is inconclusive<svg><use href="#arrow"/></svg></button></div>
+<button class="detail" data-goto="results">Read the evidence: why 27% is inconclusive<svg><use href="#arrow"/></svg></button></div>
 <div class="filterline">
 <div class="filter"><select id="session" aria-label="Filter by session"><option value="">All sessions</option></select>
 <select id="word" aria-label="Filter by prompted word"><option value="">All words</option></select>
@@ -62,21 +62,21 @@
 <div id="prediction" aria-live="polite"></div>
 <div class="scoretitle"><small>Class scores</small><small>Linear ridge</small></div>
 <div id="scores"></div>
-<p class="note">The model picks the highest score. These values can fall below zero. They don’t measure confidence.</p>
+<p class="note">The highest score determines the prediction. Scores may be negative and are not confidence estimates.</p>
 <div id="trialid" class="mono"></div>
 </article>
 </div>
-<p class="caption">The gold window marks the two seconds the model used. Move over a trace to read the voltage, or click to move the playhead.</p>
+<p class="caption">The shaded interval marks the two seconds used by the classifier. Hover to inspect voltage; click or tap to move the playhead.</p>
 </section>
 <section id="results" hidden>
 <div class="analysisbar"><div class="switch"><button data-analysis="eeg">Inner speech</button><button data-analysis="peripheral">Eyes &amp; lips</button><button data-analysis="visual">Visualization</button></div>
 <span class="mono" id="kind"></span></div>
 <p id="studytext"></p>
 <div class="grid resultsgrid">
-<article><div class="cardhead"><h2>What if the labels were random?</h2><span class="mono">999 SHUFFLES</span></div>
+<article><div class="cardhead"><h2>The chance distribution</h2><span class="mono">999 SHUFFLES</span></div>
 <div class="numbers" id="nullStats"></div>
 <div id="hist"></div><p id="testtext" class="note"></p></article>
-<article><div class="cardhead"><h2>Which words got mixed up?</h2></div>
+<article><div class="cardhead"><h2>Prediction errors</h2></div>
 <div id="matrix"></div><p class="note" id="matrixnote"></p></article></div>
 <article class="sessions"><div class="cardhead"><h2>Held-out sessions</h2><span class="mono">ONE PERSON · ONE DAY</span></div>
 <div id="folds"></div></article>
