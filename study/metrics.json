@@ -1,0 +1,179 @@
+{
+  "words": [
+    "Arriba",
+    "Abajo",
+    "Derecha",
+    "Izquierda"
+  ],
+  "seed": 20261230,
+  "results": {
+    "eeg": {
+      "total": 200,
+      "features": 512,
+      "correct": 54,
+      "balanced_accuracy": 0.27,
+      "accuracy": 0.27,
+      "matrix": [
+        [
+          22,
+          8,
+          12,
+          8
+        ],
+        [
+          17,
+          9,
+          14,
+          10
+        ],
+        [
+          14,
+          12,
+          12,
+          12
+        ],
+        [
+          9,
+          15,
+          15,
+          11
+        ]
+      ],
+      "folds": [
+        {
+          "session": 1,
+          "train": 120,
+          "total": 80,
+          "correct": 20
+        },
+        {
+          "session": 2,
+          "train": 120,
+          "total": 80,
+          "correct": 23
+        },
+        {
+          "session": 3,
+          "train": 160,
+          "total": 40,
+          "correct": 11
+        }
+      ],
+      "exceedances": 282,
+      "p": 0.283,
+      "permutations": 999
+    },
+    "peripheral": {
+      "total": 200,
+      "features": 12,
+      "correct": 59,
+      "balanced_accuracy": 0.295,
+      "accuracy": 0.295,
+      "matrix": [
+        [
+          15,
+          6,
+          20,
+          9
+        ],
+        [
+          14,
+          8,
+          23,
+          5
+        ],
+        [
+          15,
+          6,
+          20,
+          9
+        ],
+        [
+          18,
+          4,
+          12,
+          16
+        ]
+      ],
+      "folds": [
+        {
+          "session": 1,
+          "train": 120,
+          "total": 80,
+          "correct": 18
+        },
+        {
+          "session": 2,
+          "train": 120,
+          "total": 80,
+          "correct": 26
+        },
+        {
+          "session": 3,
+          "train": 160,
+          "total": 40,
+          "correct": 15
+        }
+      ],
+      "exceedances": 90,
+      "p": 0.091,
+      "permutations": 999
+    },
+    "visual": {
+      "total": 200,
+      "features": 512,
+      "correct": 59,
+      "balanced_accuracy": 0.295,
+      "accuracy": 0.295,
+      "matrix": [
+        [
+          13,
+          22,
+          10,
+          5
+        ],
+        [
+          20,
+          22,
+          5,
+          3
+        ],
+        [
+          16,
+          17,
+          14,
+          3
+        ],
+        [
+          9,
+          19,
+          12,
+          10
+        ]
+      ],
+      "folds": [
+        {
+          "session": 1,
+          "train": 120,
+          "total": 80,
+          "correct": 21
+        },
+        {
+          "session": 2,
+          "train": 120,
+          "total": 80,
+          "correct": 30
+        },
+        {
+          "session": 3,
+          "train": 160,
+          "total": 40,
+          "correct": 8
+        }
+      ],
+      "exceedances": 108,
+      "p": 0.109,
+      "permutations": 999
+    }
+  }
+}

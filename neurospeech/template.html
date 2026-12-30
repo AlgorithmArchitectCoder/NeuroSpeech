@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>NeuroSpeech · Imagined speech pilot</title>
+<style>/* STYLE */</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="export" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 16v4h16v-4"/></symbol>
+<symbol id="pulse" viewBox="0 0 24 24"><path d="M2 12h4l3-8 5 16 3-8h5"/></symbol>
+<symbol id="bars" viewBox="0 0 24 24"><path d="M5 19V9m7 10V4m7 15v-6"/></symbol>
+<symbol id="page" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM9 11h6m-6 4h6M14 3v5h5"/></symbol>
+</defs></svg>
+<header><div class="wrap head">
+<div class="brand"><svg class="logo" viewBox="0 0 42 36" aria-hidden="true"><path d="M2 17v3m5-8v13m5-17v21m5-26v30m5-23v15m5-18v21m5-16v10m5-7v4"/></svg>NeuroSpeech</div>
+<nav aria-label="Research report">
+<button data-tab="trials"><svg><use href="#pulse"/></svg>Trial explorer</button>
+<button data-tab="results"><svg><use href="#bars"/></svg>Results</button>
+<button data-tab="method"><svg><use href="#page"/></svg>Methods</button>
+</nav>
+<button id="download" class="outline"><svg><use href="#export"/></svg>Export CSV</button>
+</div></header>
+<main class="wrap">
+<div class="titleline"><div><div class="overline"><b>Huriel Gonzalez Barcenas</b><span></span>Pilot 01</div>
+<h1>Decoding four imagined words</h1></div>
+<div class="meta"><span>Participant 01</span><i></i><span>3 sessions</span><i></i><span>128 EEG channels</span></div></div>
+<section id="trials">
+<div class="summary"><div><small>Held-out accuracy</small><strong id="acc"></strong></div>
+<div><small>Chance</small><strong>25<span>%</span></strong></div>
+<div><small>Correct predictions</small><strong id="count"></strong></div>
+<div><small>Permutation p</small><strong id="pv"></strong></div>
+<button class="detail" data-goto="results">Why 27% is inconclusive<svg><use href="#arrow"/></svg></button></div>
+<div class="filterline">
+<div class="filter"><select id="session" aria-label="Filter by session"><option value="">All sessions</option></select>
+<select id="word" aria-label="Filter by prompted word"><option value="">All words</option></select>
+<select id="status" aria-label="Filter by outcome"><option value="">All outcomes</option><option value="yes">Correct only</option><option value="no">Missed only</option></select>
+<button id="reset" hidden>Reset filters</button></div>
+<div class="step"><button id="prev" class="square" aria-label="Previous trial"><svg class="left"><use href="#chev"/></svg></button>
+<div id="counter" aria-live="polite"></div>
+<button id="next" class="square" aria-label="Next trial"><svg><use href="#chev"/></svg></button></div></div>
+<div id="none" hidden>No trials match those filters. Reset the filters to see every trial.</div>
+<div class="grid" id="record">
+<article class="signal">
+<div class="cardhead"><h2 id="signalname">EEG traces</h2>
+<div class="switch"><button data-source="eeg">EEG</button><button data-source="peripheral">Eyes &amp; lips</button></div></div>
+<div class="plot" id="plot"><canvas id="wave" aria-label="Selected sensor signals across a 4.5 second trial"></canvas></div>
+<div class="controls">
+<button id="play" aria-label="Play recording">▶</button>
+<output id="clock">0.00 s</output>
+<input id="seek" type="range" min="0" max="450" value="0" aria-label="Playback position in hundredths of a second">
+<label>Gain <select id="gain" aria-label="Display gain"><option value=".5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option></select></label>
+</div>
+<div class="legend"><span><i class="cue"></i>Visual cue</span><span><i class="model"></i>Model window</span><span id="scale"></span></div>
+</article>
+<article class="prediction">
+<div class="cardhead"><h2 id="modeltitle">EEG prediction</h2><span class="tag" id="hit"></span></div>
+<div id="prediction" aria-live="polite"></div>
+<div class="scoretitle"><small>Class scores</small><small>Linear ridge</small></div>
+<div id="scores"></div>
+<p class="note">The model picks the highest score. These values can fall below zero. They don’t measure confidence.</p>
+<div id="trialid" class="mono"></div>
+</article>
+</div>
+<p class="caption">The gold window marks the two seconds the model used. Move over a trace to read the voltage, or click to move the playhead.</p>
+</section>
+<section id="results" hidden>
+<div class="analysisbar"><div class="switch"><button data-analysis="eeg">Inner speech</button><button data-analysis="peripheral">Eyes &amp; lips</button><button data-analysis="visual">Visualization</button></div>
+<span class="mono" id="kind"></span></div>
+<p id="studytext"></p>
+<div class="grid resultsgrid">
+<article><div class="cardhead"><h2>What if the labels were random?</h2><span class="mono">999 SHUFFLES</span></div>
+<div class="numbers" id="nullStats"></div>
+<div id="hist"></div><p id="testtext" class="note"></p></article>
+<article><div class="cardhead"><h2>Which words got mixed up?</h2></div>
+<div id="matrix"></div><p class="note" id="matrixnote"></p></article></div>
+<article class="sessions"><div class="cardhead"><h2>Held-out sessions</h2><span class="mono">ONE PERSON · ONE DAY</span></div>
+<div id="folds"></div></article>
+</section>
+<section id="method" hidden>
+<article class="protocol">
+<div class="intro"><div class="overline"><b>PILOT QUESTION</b></div><h2>What happens when the recording session changes?</h2>
+<p>A triangle pointed up, down, right or left. The participant silently repeated the matching Spanish word. Could a classifier trained on two sessions pick the right word in the third? Even a correct prediction could come from remembering the cue, shifting attention or moving a muscle.</p>
+<div class="vocabulary" id="words"></div></div>
+<div class="steps">
+<div><b>01</b><div><h3>Separate three sessions</h3><p>Sessions 1 and 2 each have 80 inner-speech trials. Session 3 has 40. Each word occurs 50 times overall. We reserve an entire session for testing, train on the other two and rotate until each trial has one prediction.</p></div></div>
+<div><b>02</b><div><h3>Isolate a two-second window</h3><p>Fixation begins at 0 s. A directional cue appears from 0.5 to 1 s. The analysis uses 1.5–3.5 s of the authors’ processed EEG at 256 Hz. Three overlapping one-second Hann windows yield log power in four frequency bands per channel, from 4–8, 8–13, 13–30 and 30–40 Hz.</p></div></div>
+<div><b>03</b><div><h3>Fit the classifier</h3><p>Each trial has 512 features. A linear ridge model uses training means and standard deviations. Its penalty equals the feature count. The highest of four scores gives the prediction. Balanced accuracy averages the four word-specific recall rates.</p></div></div>
+<div><b>04</b><div><h3>Test against chance</h3><p>Shuffle words within each acquisition run, refit all three folds and repeat 999 times. Count ties and higher scores, add one, then divide by 1,000. Seed 20261230. The test assumes exchangeable word assignments within each run.</p></div></div>
+<div><b>05</b><div><h3>Check alternative explanations</h3><p>The external control uses three bipolar eye and lip signals for the same trials. The visualization control uses EEG from separate trials with directional cues and a different mental task. Both comparisons are descriptive. Neither can establish or rule out speech-specific activity.</p></div></div>
+<div><b>06</b><div><h3>Read the traces</h3><p>The explorer shows eight selected EEG channels or three external differences. For display only, pairs of consecutive samples are averaged, centered per trial and rounded to 0.1 µV. The model uses all original samples in its analysis window. Export CSV includes every test prediction across all three analyses.</p></div></div>
+</div></article>
+<div class="references"><h2>Data &amp; attribution</h2><p>Nieto, Peterson, Rufiner, Kamienkowski &amp; Spies (2022). <a href="https://doi.org/10.18112/openneuro.ds003626.v2.1.2">Inner Speech · OpenNeuro 2.1.2</a> (CC0). Participant 01, three sessions. <a href="https://doi.org/10.1038/s41597-022-01147-2">Scientific Data · study protocol</a>.</p></div>
+</section>
+<footer><span>Recordings by Nieto et al. &nbsp;·&nbsp; OpenNeuro ds003626</span><span>One-participant pilot · Research use only</span></footer>
+</main>
+<script>const DB = /* DATA */;
+/* SCRIPT */</script>
+</body></html>
